@@ -16,3 +16,9 @@ h1,h2{font-weight:400;line-height:1.12}h1{margin:14px 0;font-size:clamp(42px,7.5
 iframe{display:block;width:min(100%,520px);height:340px;border:0;margin:auto}#alternativa{font-size:15px}footer{text-align:center;font-style:italic;color:var(--ouro)}
 [hidden]{display:none!important}a:focus-visible{outline:3px solid #915b16;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#formulario{max-width:420px;margin:26px auto 0;text-align:left}
+#formulario label{display:block;margin:14px 0}
+#formulario input{display:block;width:100%;padding:12px;margin-top:5px;border:1px solid #a9987e;border-radius:7px;background:#fffdf8;color:#413528;font:16px system-ui}
+#formulario button{border:0;font:inherit;cursor:pointer;width:100%}
+#formulario button:disabled{opacity:.7}

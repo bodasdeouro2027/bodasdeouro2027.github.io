@@ -1,10 +1,46 @@
 const porId = id => document.getElementById(id);
 const config = conviteConfig;
 if (config.formulario) {
-  porId("formulario").src = config.formulario;
-  porId("alternativa").href = config.formulario;
-  porId("formulario").hidden = porId("alternativa").hidden = false;
+  const form = porId("formulario");
+  const mensagem = porId("resposta");
+  form.hidden = false;
   porId("aguarde").hidden = true;
+  let envio;
+  form.addEventListener("submit", async evento => {
+    evento.preventDefault();
+    const botao = form.querySelector("button");
+    if (botao.disabled) return;
+    const nome = form.elements.nome.value.trim();
+    if (!nome) {
+      mensagem.textContent = "Informe seu nome completo.";
+      form.elements.nome.focus();
+      return;
+    }
+    envio ??= {nome, quantidade:form.elements.quantidade.valueAsNumber, chave:crypto.randomUUID()};
+    form.elements.nome.readOnly = form.elements.quantidade.readOnly = true;
+    botao.disabled = true;
+    mensagem.textContent = "Registrando sua presença…";
+    const controle = new AbortController();
+    const prazo = setTimeout(() => controle.abort(), 45000);
+    try {
+      const resposta = await fetch(config.formulario, {
+        method:"POST", credentials:"omit", signal:controle.signal,
+        headers:{"Content-Type":"text/plain;charset=UTF-8"}, body:JSON.stringify(envio)
+      });
+      if (!resposta.ok) throw Error();
+      const recibo = await resposta.json();
+      if (recibo.ok !== true || recibo.chave !== envio.chave) throw Error();
+      form.hidden = true;
+      mensagem.textContent = "Presença confirmada para " + envio.quantidade +
+        (envio.quantidade === 1 ? " pessoa. Até o dia 16!" : " pessoas. Até o dia 16!");
+    } catch {
+      mensagem.textContent = "Não recebemos a confirmação. Tente novamente nesta página.";
+      botao.textContent = "Tentar novamente";
+      botao.disabled = false;
+    } finally {
+      clearTimeout(prazo);
+    }
+  });
 }
 if (config.mapa) {
   porId("mapa").href = config.mapa;

@@ -19,7 +19,12 @@
 <div id="contagem" aria-label="Tempo até a celebração" hidden></div></section>
 <section id="presenca" class="bloco"><h2>Confirme sua presença</h2>
 <p id="aguarde">As confirmações abrem em breve.</p>
-<iframe id="formulario" hidden title="Formulário de confirmação de presença"></iframe>
-<a hidden id="alternativa" target="_blank" rel="noopener">Abrir formulário em outra aba</a></section>
+<form id="formulario" hidden>
+<label>Seu nome completo<input name="nome" autocomplete="name" maxlength="120" required></label>
+<label>Quantas pessoas vão, incluindo você?<input name="quantidade" type="number" inputmode="numeric" min="1" step="1" value="1" required></label>
+<button class="botao" type="submit">Confirmar presença</button>
+</form>
+<p id="resposta" role="status"></p>
+</section>
 </main><footer>Edna &amp; Rauflin · Bodas de Ouro</footer>
 </html>
