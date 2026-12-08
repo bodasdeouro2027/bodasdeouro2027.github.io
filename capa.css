@@ -1,146 +1,148 @@
-/* Capa das bodas — estilos isolados, não alteram o formulário. */
-#inicio.capa-bodas {
+/* Capa + celebração contínuas. Nenhuma mudança no sistema de presença. */
+.abertura-bodas {
   --ouro-escuro: #8e6926;
   --ouro-nomes: #785020;
-  --ouro-acetinado: linear-gradient(135deg, #966c28 0%, #b48b40 26%, #d4b16a 47%, #bd974b 62%, #946823 83%, #b48b40 100%);
-  position: relative;
-  display: grid;
-  place-items: stretch center;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: clamp(28px, 5.5svh, 54px) 18px clamp(24px, 4.5svh, 44px);
-  margin: 0;
-  background: #f1e5d3 url('./capa-mobile.webp') center center / cover no-repeat;
-  text-align: center;
+  --ouro-acetinado: linear-gradient(128deg,#946923 0%,#b48b40 28%,#d4b16a 48%,#bd974b 64%,#946823 88%,#b48b40 100%);
+  background: #eee2d0 url('./textura-papel.webp') repeat center top / 640px auto;
   color: var(--ouro-escuro);
+  width: 100%;
+  margin: 0;
   overflow: hidden;
   isolation: isolate;
 }
+#inicio.capa-bodas {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  padding: clamp(30px,6svh,74px) 18px clamp(24px,4svh,46px);
+  margin: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  isolation: isolate;
+}
+#inicio.capa-bodas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('./capa-mobile.webp') center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%);
+  mask-image: linear-gradient(to bottom,#000 0%,#000 60%,transparent 100%);
+}
 #inicio.capa-bodas .capa-legado { display: none !important; }
 #inicio.capa-bodas .capa-composicao {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0;
-  width: 100%;
-  max-width: 860px;
-  margin: 0 auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 100%; max-width: 860px; margin: 0 auto;
 }
-#inicio.capa-bodas .capa-monograma {
-  display: block;
-  position: static;
-  width: clamp(76px, 22vw, 110px);
-  height: auto;
-  max-width: 100%;
-  object-fit: contain;
-  margin: 0;
-  animation: bodas-entrada 1s ease both;
-}
-#inicio.capa-bodas .capa-marco { margin: clamp(44px, 9svh, 88px) 0 0; animation: none; }
+#inicio.capa-bodas .capa-marco { margin: auto 0 0; width: 100%; }
 #inicio.capa-bodas .capa-numero {
-  display: block;
-  font-family: 'Bodoni Moda', Didot, 'Times New Roman', serif;
-  font-size: clamp(126px, 42vw, 225px);
-  font-size: clamp(112px, min(42vw, 30svh), 225px);
-  font-weight: 600;
-  font-optical-sizing: none;
-  font-variation-settings: "opsz" 12;
-  font-variant-numeric: lining-nums;
-  letter-spacing: -.045em;
-  line-height: .9;
-  padding: .04em .065em .025em .025em;
-  color: #aa8031;
+  display: flex; align-items: baseline; justify-content: center;
+  width: max-content; max-width: 100%; margin: 0 auto;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(116px,min(42vw,30svh),238px);
+  font-weight: 600; font-style: normal; font-variant-numeric: lining-nums proportional-nums;
+  letter-spacing: 0; line-height: 1.14; color: #aa8031;
+  overflow: visible;
 }
+/* Uma margem interna em cada algarismo protege as curvas do recorte do degradê. */
+#inicio.capa-bodas .capa-digito {
+  display: block; flex: 0 0 auto; box-sizing: content-box;
+  padding: .10em .10em .13em;
+  line-height: 1.14; overflow: visible;
+  --origem: 0;
+  animation: bodas-encontro 1.05s .18s cubic-bezier(.22,.75,.25,1) both;
+}
+#inicio.capa-bodas .capa-cinco { --origem: -.75em; margin-right: -.13em; }
+#inicio.capa-bodas .capa-zero { --origem: .75em; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   #inicio.capa-bodas .capa-digito {
     background-image: var(--ouro-acetinado);
-    background-size: 200% 100%;
-    background-repeat: no-repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
+    background-size: 100% 100%; background-repeat: no-repeat;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
   }
 }
 #inicio.capa-bodas .capa-anos {
-  margin: 4px 0 0;
-  font: italic 600 clamp(32px, 8.8vw, 48px)/1.1 'Cormorant Garamond', Georgia, serif;
-  color: #946e29;
-  animation: bodas-entrada .85s 1.12s ease both;
+  margin: -.24em 0 0;
+  font: italic 600 clamp(32px,8.8vw,49px)/1.18 'Cormorant Garamond',Georgia,serif;
+  color: #946e29; animation: bodas-entrada .85s .95s ease both;
 }
-#inicio.capa-bodas .capa-assinatura { width: 100%; margin-top: clamp(38px, 7.5svh, 72px); animation: none; }
+#inicio.capa-bodas .capa-assinatura { width:100%; margin-top:clamp(30px,7svh,70px); }
 #inicio.capa-bodas .capa-assinatura h1 {
-  font: italic 600 clamp(33px, 11vw, 67px)/1.13 'Cormorant Garamond', Georgia, serif;
-  letter-spacing: -.035em;
-  color: var(--ouro-nomes);
-  margin: 0;
-  padding: 0;
-  text-transform: none;
-  white-space: nowrap;
-  animation: bodas-entrada .95s 1.65s ease both;
+  font: italic 600 clamp(33px,11vw,67px)/1.18 'Cormorant Garamond',Georgia,serif;
+  letter-spacing: -.035em; color: var(--ouro-nomes); margin:0; padding:0;
+  text-transform:none; white-space:normal; text-wrap:balance;
+  animation: bodas-entrada .95s 1.40s ease both;
 }
-#inicio.capa-bodas .capa-assinatura h1 span { font-style: normal; font-weight: 500; font-size: .72em; color: #a57b33; }
+#inicio.capa-bodas .capa-assinatura h1 span { font-style:normal;font-weight:500;font-size:.72em;color:#a57b33; }
 #inicio.capa-bodas .capa-assinatura p {
-  margin: 12px 0 0;
-  font: 500 clamp(10px, 2.8vw, 13px)/1.5 Montserrat, Arial, sans-serif;
-  letter-spacing: .27em;
-  color: #8e6926;
-  animation: bodas-entrada .8s 2.05s ease both;
+  margin: 12px 0 0; font:500 clamp(10px,2.8vw,13px)/1.5 Montserrat,Arial,sans-serif;
+  letter-spacing:.27em; color:var(--ouro-escuro); animation:bodas-entrada .8s 1.85s ease both;
 }
-#inicio.capa-bodas .capa-descer {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  color: #8e6926;
-  font: 500 9px/1.4 Montserrat, Arial, sans-serif;
-  text-transform: uppercase;
-  letter-spacing: .15em;
-  text-decoration: none;
-  background: none;
-  border: 0;
-  padding: 24px 8px 0;
-  margin-top: auto;
-  animation: bodas-entrada .9s 2.45s ease both;
+#inicio.capa-bodas .capa-monograma {
+  display:block;position:static;width:clamp(76px,23vw,115px);height:auto;
+  max-width:100%;object-fit:contain;margin:auto 0 0;
+  padding-top:clamp(45px,11svh,100px);
+  animation:bodas-entrada 1s 2.15s ease both;
 }
-#inicio.capa-bodas .capa-descer svg { width: 24px; height: 24px; animation: bodas-seta 2s 3.35s ease-in-out infinite; }
-#inicio.capa-bodas .capa-descer:focus-visible { outline: 2px solid #8e6926; outline-offset: 5px; }
-@keyframes bodas-entrada { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes bodas-seta { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-@media (min-width: 800px) {
-  #inicio.capa-bodas { background-image: url('./capa-desktop.webp'); padding: clamp(24px, 4.5svh, 52px) 32px 24px; }
-  #inicio.capa-bodas .capa-composicao { gap: 0; }
-  #inicio.capa-bodas .capa-marco { margin-top: clamp(24px, 5.5svh, 65px); }
-  #inicio.capa-bodas .capa-assinatura { margin-top: clamp(24px, 4.5svh, 55px); }
-  #inicio.capa-bodas .capa-numero { font-size: clamp(126px, 28svh, 245px); }
-  #inicio.capa-bodas .capa-monograma { width: clamp(85px, 13svh, 125px); }
+/* Segunda seção, sem linha ou mudança brusca de fundo. */
+#celebracao.celebracao-bodas {
+  box-sizing:border-box;width:100%;margin:0;padding:clamp(18px,4vw,52px) 0 clamp(64px,12vw,140px);
+  border:0;background:linear-gradient(to bottom,transparent 0%,transparent 70%,#faf7ef 100%);
+  color:var(--ouro-nomes);text-align:center;scroll-margin-top:0;
 }
-@media (max-width: 350px) {
-  #inicio.capa-bodas { padding-inline: 13px; }
-  #inicio.capa-bodas .capa-assinatura h1 { font-size: 10.5vw; }
+#celebracao .celebracao-conteudo { width:100%;max-width:1000px;margin:0 auto; }
+#celebracao .celebracao-frase {
+  font:italic 600 clamp(27px,6.8vw,48px)/1.2 'Cormorant Garamond',Georgia,serif;
+  letter-spacing:-.015em;color:var(--ouro-nomes);padding:0 22px;
+  margin:0 auto clamp(26px,7vw,70px);text-transform:none;
 }
-@media (prefers-reduced-motion: reduce) {
-  #inicio.capa-bodas *, #inicio.capa-bodas *::before, #inicio.capa-bodas *::after { animation: none !important; }
+#celebracao .celebracao-dupla {
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;
+  width:100%;gap:clamp(4px,1.5vw,24px);margin:0 auto;
 }
-
-/* Em telas muito estreitas, permite quebra natural em vez de cortar os nomes. */
-#inicio.capa-bodas .capa-assinatura h1 { white-space: normal; text-wrap: balance; }
-
-/* Os algarismos entram de lados opostos e se encontram no centro. */
-#inicio.capa-bodas .capa-digito {
-  display: inline-block;
-  vertical-align: baseline;
-  --origem: 0;
-  animation: bodas-encontro 1.05s .35s cubic-bezier(.22,.75,.25,1) both;
+#celebracao .celebracao-retrato { min-width:0; align-self:end; position:relative; }
+#celebracao .celebracao-retrato img {
+  display:block;position:static;width:100%;max-width:none;height:auto;object-fit:contain;
+  margin:0; border:0; box-shadow:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%);
 }
-#inicio.capa-bodas .capa-cinco { --origem: -.72em; background-position: left center; }
-#inicio.capa-bodas .capa-zero { --origem: .72em; background-position: right center; }
-@keyframes bodas-encontro {
-  from { opacity: 0; transform: translateX(var(--origem)); }
-  to { opacity: 1; transform: translateX(0); }
+#celebracao .celebracao-data { min-width:0;padding:0 clamp(10px,4vw,36px) 0 0;text-align:center; }
+#celebracao .celebracao-rotulo { margin:0 0 6px;font:500 clamp(8px,2vw,12px)/1.4 Montserrat,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-escuro); }
+#celebracao .celebracao-data time { display:flex;flex-direction:column;align-items:center;gap:2px;font-style:normal; }
+#celebracao .celebracao-dia { font:600 clamp(64px,19vw,136px)/.94 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;color:#a77b30; }
+#celebracao .celebracao-mes { font:500 clamp(10px,3.1vw,19px)/1.4 Montserrat,Arial,sans-serif;letter-spacing:.20em;color:var(--ouro-escuro); }
+#celebracao .celebracao-ano { font:500 clamp(20px,5.8vw,36px)/1.05 'Cormorant Garamond',Georgia,serif;color:var(--ouro-nomes);letter-spacing:.11em; }
+#celebracao .celebracao-hora { margin-top:8px;font:600 clamp(17px,4.6vw,28px)/1.18 'Cormorant Garamond',Georgia,serif; }
+#celebracao .celebracao-traco { display:block;width:35px;height:1px;background:#b48b40;margin:clamp(11px,3vw,20px) auto; }
+#celebracao .celebracao-local { margin:0;font:600 clamp(17px,4.6vw,29px)/1.18 'Cormorant Garamond',Georgia,serif;color:var(--ouro-nomes); }
+#celebracao #mapa:not([hidden]) { display:inline-block;margin-top:12px;padding:7px 10px;border:1px solid #a77b30;border-radius:30px;font:500 clamp(9px,2.5vw,12px)/1.3 Montserrat,Arial,sans-serif;text-decoration:none;color:#785020;background:transparent; }
+#celebracao #contagem:not([hidden]) { display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(10px,4vw,28px);margin:clamp(34px,9vw,76px) auto 0;padding:0 14px;color:var(--ouro-nomes); }
+#celebracao #contagem span { display:flex;flex-direction:column;align-items:center;min-width:44px;font:500 10px/1.4 Montserrat,Arial,sans-serif; }
+#celebracao #contagem b { font:600 clamp(24px,7vw,42px)/1.1 'Cormorant Garamond',Georgia,serif;color:#946e29; }
+#celebracao [hidden] { display:none!important; }
+@keyframes bodas-encontro { from{opacity:0;transform:translateX(var(--origem))}to{opacity:1;transform:translateX(0)} }
+@keyframes bodas-entrada { from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)} }
+@media(min-width:800px) {
+  #inicio.capa-bodas::before { background-image:url('./capa-desktop.webp'); }
+  #inicio.capa-bodas { padding:clamp(24px,5svh,68px) 32px clamp(20px,4svh,40px); }
+  #inicio.capa-bodas .capa-numero { font-size:clamp(145px,34svh,260px); }
+  #inicio.capa-bodas .capa-assinatura { margin-top:clamp(22px,5svh,56px); }
+  #inicio.capa-bodas .capa-monograma { width:clamp(85px,14svh,125px);padding-top:clamp(30px,8svh,84px); }
+  #celebracao .celebracao-dupla { width:min(90%,950px); }
 }
+@media(max-width:350px) {
+  #inicio.capa-bodas { padding-inline:12px; }
+  #inicio.capa-bodas .capa-numero { font-size:40vw; }
+  #inicio.capa-bodas .capa-assinatura h1 { font-size:10.5vw; }
+  #celebracao .celebracao-data { padding-right:8px; }
+}
+@media(prefers-reduced-motion:reduce){.abertura-bodas *, .abertura-bodas *::before,.abertura-bodas *::after{animation:none!important;}}
