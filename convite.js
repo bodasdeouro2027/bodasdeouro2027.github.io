@@ -48,21 +48,37 @@ if (config.capaMobile || config.capaDesktop) {
   picture.querySelector("img").src = config.capaMobile || config.capaDesktop;
   picture.hidden = false;
 }
-// Dias de calendário, no fuso da celebração (sem horas ou segundos).
+// Contagem real até o início da festa, sem exibir segundos.
 const contagem = porId("contagem");
-const formatoDia = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit"
+const dataEvento = new Date(document.querySelector("time").dateTime).getTime();
+const tituloContagem = document.createElement("div");
+tituloContagem.className = "contador-titulo";
+tituloContagem.textContent = "Faltam:";
+const cartoes = document.createElement("div");
+cartoes.className = "contador-cartoes";
+const valoresContagem = ["Dias", "Horas", "Min"].map(rotulo => {
+  const cartao = document.createElement("div");
+  cartao.className = "contador-cartao";
+  const valor = document.createElement("b");
+  const legenda = document.createElement("span");
+  legenda.textContent = rotulo;
+  cartao.append(valor, legenda);
+  cartoes.append(cartao);
+  return valor;
 });
-function diaUTC(data) {
-  const partes = Object.fromEntries(formatoDia.formatToParts(data).map(p => [p.type, p.value]));
-  return Date.UTC(Number(partes.year), Number(partes.month)-1, Number(partes.day));
-}
-const dataEvento = new Date(document.querySelector("time").dateTime);
+contagem.replaceChildren(tituloContagem, cartoes);
 function atualizar() {
-  const dias = Math.round((diaUTC(dataEvento)-diaUTC(new Date()))/86400000);
-  contagem.hidden = dias < 0;
-  if (dias < 0) return;
-  contagem.textContent = dias === 0 ? "É hoje!" : dias === 1 ? "Falta 1 dia" : `Faltam ${dias} dias`;
+  const restante = dataEvento - Date.now();
+  if (restante <= 0) {
+    contagem.hidden = false;
+    tituloContagem.textContent = "Chegou o grande dia!";
+    cartoes.hidden = true;
+    return;
+  }
+  contagem.hidden = false;
+  const minutos = Math.ceil(restante / 60000);
+  const numeros = [Math.floor(minutos/1440), Math.floor(minutos/60)%24, minutos%60];
+  valoresContagem.forEach((v,i) => v.textContent = String(numeros[i]).padStart(2,"0"));
 }
 atualizar();
-setInterval(atualizar, 60000);
+setInterval(atualizar, 1000);

@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500&display=swap">
-<link rel="stylesheet" href="./capa.css?v=20261208-9">
-<script defer src="./config.js?v=09bde83e20"></script><script defer src="./convite.js?v=20261208-9"></script>
+<link rel="stylesheet" href="./capa.css?v=20261208-10">
+<script defer src="./config.js?v=09bde83e20"></script><script defer src="./convite.js?v=20261208-10"></script>
 <main>
 <div class="abertura-bodas">
 <section class="capa-bodas" id="inicio" aria-label="Bodas de Ouro de Edna e Rauflin">
@@ -34,29 +34,29 @@
 <section id="celebracao" class="celebracao-bodas" aria-label="Data, horário e local">
   <div class="celebracao-conteudo">
     <div class="celebracao-data">
-      <time datetime="2027-01-16T18:00:00-03:00"><span class="data-escrita">16 de janeiro de 2027</span><span class="hora-escrita">18 horas</span></time>
+      <time datetime="2027-01-16T18:00:00-03:00" aria-label="16 de janeiro de 2027, às 18 horas"><span class="data-escrita"><span class="data-dia">16</span><span class="data-ponto" aria-hidden="true">•</span><span class="data-mes">JAN</span><span class="data-ponto" aria-hidden="true">•</span><span class="data-ano">2027</span></span><span class="hora-escrita">18h</span></time>
     </div>
     <div class="celebracao-espaco">
-      <img class="local-ilustracao" src="./espaco-ilustracao.webp" alt="" loading="lazy" decoding="async">
+      <img class="local-ilustracao" src="./espaco-ilustracao.png" alt="" loading="lazy" decoding="async">
       <div class="local-conteudo">
         <h2 class="local-rotulo">Local:</h2>
         <img class="local-logo" src="./espaco-logo.webp" alt="Espaço Matos Festas &amp; Eventos" width="2048" height="682" loading="lazy" decoding="async">
         <a id="mapa" href="https://maps.app.goo.gl/zLGzvCjj3MDRFMSq6" target="_blank" rel="noopener noreferrer" aria-label="Abrir localização do Espaço Matos no mapa"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Como chegar</span></a>
       </div>
     </div>
-    <div id="contagem" aria-label="Dias até a celebração" hidden></div>
+    <div id="contagem" aria-label="Tempo até a celebração" hidden></div>
   </div>
 </section>
 </div>
 <section id="presenca" class="bloco"><h2>Confirme sua presença</h2>
-<p class="presenca-frase">Será uma alegria ter você conosco nesse dia tão especial.</p>
 <p id="aguarde">As confirmações abrem em breve.</p>
 <form id="formulario" hidden>
-<label>Seu nome completo<input name="nome" autocomplete="name" maxlength="120" required></label>
-<label>Quantas pessoas vão, incluindo você?<input name="quantidade" type="number" inputmode="numeric" min="1" step="1" value="1" required></label>
+<label><span class="sr-only-bodas">Seu nome completo</span><input name="nome" autocomplete="name" placeholder="Seu nome completo" maxlength="120" required></label>
+<label><span class="sr-only-bodas">Quantidade de pessoas, incluindo você</span><input name="quantidade" type="number" inputmode="numeric" min="1" step="1" placeholder="Quantidade de pessoas (incluindo você)" required></label>
 <button class="botao" type="submit">Confirmar presença</button>
 </form>
 <p id="resposta" role="status"></p>
+<p class="presenca-frase">Será uma alegria ter você conosco nesse dia tão especial.</p>
 </section>
 </main><footer>Edna &amp; Rauflin · Bodas de Ouro</footer>
 </html>
