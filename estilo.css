@@ -1,0 +1,18 @@
+:root{--papel:#fcf8ef;--tinta:#413528;--ouro:#87642c;--linha:#d3bf96}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:18px/1.6 Georgia,serif}
+header,footer{padding:16px clamp(18px,6vw,86px)}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--linha)}
+header>a{font-size:24px;text-decoration:none}nav{display:flex;gap:clamp(12px,4vw,40px);font-size:16px}a{color:inherit;text-underline-offset:4px}
+.hero{position:relative;isolation:isolate;display:grid;place-items:center;min-height:72svh;padding:38px 18px;text-align:center;background:radial-gradient(ellipse at 10% 0%,#c7ad7d,transparent 48%),linear-gradient(125deg,#f2e6cc,#fff9ea 55%,#d8c399)}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.papel{background:#fffaf0ed;border:1px solid var(--linha);outline:1px solid #fefaf1;outline-offset:5px;padding:clamp(30px,6vw,72px) clamp(18px,7vw,96px);border-radius:48% 48% 2px 2px / 18% 18% 2px 2px}
+.legenda,.dateline{color:var(--ouro);letter-spacing:.15em}.legenda{text-transform:uppercase;font:600 14px/1.6 system-ui;letter-spacing:.21em}
+h1,h2{font-weight:400;line-height:1.12}h1{margin:14px 0;font-size:clamp(42px,7.5vw,100px);letter-spacing:-.055em}i{color:var(--ouro)}h2{font-size:clamp(33px,5vw,54px);margin:0 0 18px}.convite{font-style:italic}.dateline{margin:20px auto}
+.botao{display:inline-block;background:#705127;color:white;padding:12px 26px;border-radius:40px;text-decoration:none}
+.bloco{text-align:center;padding:clamp(44px,7vw,86px) 18px;border-top:1px solid var(--linha)}#presenca{background:#f3ecdf}
+#contagem{display:flex;justify-content:center;gap:clamp(10px,3vw,28px);margin-top:24px}#contagem span{display:grid;font:15px/1.5 system-ui;color:#685c4f}#contagem b{font:32px/1.3 Georgia;color:var(--ouro);font-variant-numeric:tabular-nums}
+iframe{display:block;width:min(100%,520px);height:340px;border:0;margin:auto}#alternativa{font-size:15px}footer{text-align:center;font-style:italic;color:var(--ouro)}
+[hidden]{display:none!important}a:focus-visible{outline:3px solid #915b16;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
