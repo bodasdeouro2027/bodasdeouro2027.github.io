@@ -7,8 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500&display=swap">
-<link rel="stylesheet" href="./capa.css?v=20261208-6">
-<script defer src="./config.js?v=09bde83e20"></script><script defer src="./convite.js?v=20261208-3"></script>
+<link rel="stylesheet" href="./capa.css?v=20261208-9">
+<script defer src="./config.js?v=09bde83e20"></script><script defer src="./convite.js?v=20261208-9"></script>
 <main>
 <div class="abertura-bodas">
 <section class="capa-bodas" id="inicio" aria-label="Bodas de Ouro de Edna e Rauflin">
@@ -25,24 +25,31 @@
     <img class="capa-monograma" src="./monograma.png" alt="E e R" width="1340" height="586">
   </div>
 </section>
-<section id="celebracao" class="celebracao-bodas" aria-label="A celebração">
+<section id="historia" class="historia-bodas" aria-label="Nossa história">
+  <div class="historia-conteudo">
+    <p class="historia-frase">Ao longo dos anos, construímos uma família, compartilhamos sonhos e colecionamos memórias. <span>Agora, queremos celebrar essa história ao lado de vocês.</span></p>
+    <div class="historia-retrato"><img src="./casal.webp" alt="Edna e Rauflin juntos" width="1351" height="1164" decoding="async"></div>
+  </div>
+</section>
+<section id="celebracao" class="celebracao-bodas" aria-label="Data, horário e local">
   <div class="celebracao-conteudo">
-    <h2 class="celebracao-frase">Celebrando o amor que<br class="frase-quebra"> o tempo só fez crescer.</h2>
-    <div class="celebracao-dupla">
-      <div class="celebracao-retrato"><img src="./casal.webp" alt="Edna e Rauflin juntos" width="1351" height="1164" loading="eager" decoding="async"></div>
-      <div class="celebracao-data">
-        <p class="celebracao-rotulo">Vamos celebrar</p>
-        <time datetime="2027-01-16T18:00:00-03:00"><span class="celebracao-dia">16</span><span class="celebracao-mes">JANEIRO</span><span class="celebracao-ano">2027</span><span class="celebracao-hora">Sábado, às 18h</span></time>
-        <span class="celebracao-traco" aria-hidden="true"></span>
-        <p class="celebracao-local">Espaço Matos Festas</p>
-        <a id="mapa" hidden target="_blank" rel="noopener noreferrer">Como chegar</a>
+    <div class="celebracao-data">
+      <time datetime="2027-01-16T18:00:00-03:00"><span class="data-escrita">16 de janeiro de 2027</span><span class="hora-escrita">18 horas</span></time>
+    </div>
+    <div class="celebracao-espaco">
+      <img class="local-ilustracao" src="./espaco-ilustracao.webp" alt="" loading="lazy" decoding="async">
+      <div class="local-conteudo">
+        <h2 class="local-rotulo">Local:</h2>
+        <img class="local-logo" src="./espaco-logo.webp" alt="Espaço Matos Festas &amp; Eventos" width="2048" height="682" loading="lazy" decoding="async">
+        <a id="mapa" href="https://maps.app.goo.gl/zLGzvCjj3MDRFMSq6" target="_blank" rel="noopener noreferrer" aria-label="Abrir localização do Espaço Matos no mapa"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Como chegar</span></a>
       </div>
     </div>
-    <div id="contagem" aria-label="Tempo até a celebração" hidden></div>
+    <div id="contagem" aria-label="Dias até a celebração" hidden></div>
   </div>
 </section>
 </div>
 <section id="presenca" class="bloco"><h2>Confirme sua presença</h2>
+<p class="presenca-frase">Será uma alegria ter você conosco nesse dia tão especial.</p>
 <p id="aguarde">As confirmações abrem em breve.</p>
 <form id="formulario" hidden>
 <label>Seu nome completo<input name="nome" autocomplete="name" maxlength="120" required></label>

@@ -92,43 +92,6 @@
   padding-top:clamp(45px,11svh,100px);
   animation:bodas-entrada 1s 2.15s ease both;
 }
-/* Segunda seção, sem linha ou mudança brusca de fundo. */
-#celebracao.celebracao-bodas {
-  box-sizing:border-box;width:100%;margin:0;padding:clamp(18px,4vw,52px) 0 clamp(64px,12vw,140px);
-  border:0;background:linear-gradient(to bottom,transparent 0%,transparent 70%,#faf7ef 100%);
-  color:var(--ouro-nomes);text-align:center;scroll-margin-top:0;
-}
-#celebracao .celebracao-conteudo { width:100%;max-width:1000px;margin:0 auto; }
-#celebracao .celebracao-frase {
-  font:italic 600 clamp(27px,6.8vw,48px)/1.2 'Cormorant Garamond',Georgia,serif;
-  letter-spacing:-.015em;color:var(--ouro-nomes);padding:0 22px;
-  margin:0 auto clamp(26px,7vw,70px);text-transform:none;
-}
-#celebracao .celebracao-dupla {
-  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;
-  width:100%;gap:clamp(4px,1.5vw,24px);margin:0 auto;
-}
-#celebracao .celebracao-retrato { min-width:0; align-self:end; position:relative; }
-#celebracao .celebracao-retrato img {
-  display:block;position:static;width:100%;max-width:none;height:auto;object-fit:contain;
-  margin:0; border:0; box-shadow:none;
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%);
-}
-#celebracao .celebracao-data { min-width:0;padding:0 clamp(10px,4vw,36px) 0 0;text-align:center; }
-#celebracao .celebracao-rotulo { margin:0 0 6px;font:500 clamp(8px,2vw,12px)/1.4 Montserrat,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro-escuro); }
-#celebracao .celebracao-data time { display:flex;flex-direction:column;align-items:center;gap:2px;font-style:normal; }
-#celebracao .celebracao-dia { font:600 clamp(64px,19vw,136px)/.94 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;color:#a77b30; }
-#celebracao .celebracao-mes { font:500 clamp(10px,3.1vw,19px)/1.4 Montserrat,Arial,sans-serif;letter-spacing:.20em;color:var(--ouro-escuro); }
-#celebracao .celebracao-ano { font:500 clamp(20px,5.8vw,36px)/1.05 'Cormorant Garamond',Georgia,serif;color:var(--ouro-nomes);letter-spacing:.11em; }
-#celebracao .celebracao-hora { margin-top:8px;font:600 clamp(17px,4.6vw,28px)/1.18 'Cormorant Garamond',Georgia,serif; }
-#celebracao .celebracao-traco { display:block;width:35px;height:1px;background:#b48b40;margin:clamp(11px,3vw,20px) auto; }
-#celebracao .celebracao-local { margin:0;font:600 clamp(17px,4.6vw,29px)/1.18 'Cormorant Garamond',Georgia,serif;color:var(--ouro-nomes); }
-#celebracao #mapa:not([hidden]) { display:inline-block;margin-top:12px;padding:7px 10px;border:1px solid #a77b30;border-radius:30px;font:500 clamp(9px,2.5vw,12px)/1.3 Montserrat,Arial,sans-serif;text-decoration:none;color:#785020;background:transparent; }
-#celebracao #contagem:not([hidden]) { display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(10px,4vw,28px);margin:clamp(34px,9vw,76px) auto 0;padding:0 14px;color:var(--ouro-nomes); }
-#celebracao #contagem span { display:flex;flex-direction:column;align-items:center;min-width:44px;font:500 10px/1.4 Montserrat,Arial,sans-serif; }
-#celebracao #contagem b { font:600 clamp(24px,7vw,42px)/1.1 'Cormorant Garamond',Georgia,serif;color:#946e29; }
-#celebracao [hidden] { display:none!important; }
 @keyframes bodas-encontro { from{opacity:0;transform:translateX(var(--origem))}to{opacity:1;transform:translateX(0)} }
 @keyframes bodas-entrada { from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)} }
 @media(min-width:800px) {
@@ -137,12 +100,97 @@
   #inicio.capa-bodas .capa-numero { font-size:clamp(145px,34svh,260px); }
   #inicio.capa-bodas .capa-assinatura { margin-top:clamp(22px,5svh,56px); }
   #inicio.capa-bodas .capa-monograma { width:clamp(85px,14svh,125px);padding-top:clamp(30px,8svh,84px); }
-  #celebracao .celebracao-dupla { width:min(90%,950px); }
+
 }
 @media(max-width:350px) {
   #inicio.capa-bodas { padding-inline:12px; }
   #inicio.capa-bodas .capa-numero { font-size:40vw; }
   #inicio.capa-bodas .capa-assinatura h1 { font-size:10.5vw; }
-  #celebracao .celebracao-data { padding-right:8px; }
+
 }
 @media(prefers-reduced-motion:reduce){.abertura-bodas *, .abertura-bodas *::before,.abertura-bodas *::after{animation:none!important;}}
+
+/* Páginas 2 e 3: uma única textura, com a mesma cor em ambas as bordas. */
+body { margin:0; }
+.abertura-bodas { --ouro-transicao:#d5b36a; }
+#historia.historia-bodas, #celebracao.celebracao-bodas {
+  position:relative; box-sizing:border-box; width:100%; max-width:none;
+  margin:0; border:0; text-align:center; isolation:isolate;
+  color:var(--ouro-nomes); scroll-margin-top:0;
+}
+#historia.historia-bodas {
+  min-height:88svh; display:grid; align-items:center;
+  padding:clamp(30px,7vw,100px) 0 0;
+  background:linear-gradient(to bottom,transparent 0%,transparent 37%,rgba(213,179,106,.30) 62%,var(--ouro-transicao) 100%);
+}
+#historia .historia-conteudo { width:100%; max-width:1060px; margin:auto; }
+#historia .historia-frase {
+  position:relative; z-index:1; margin:0 auto clamp(25px,6vw,55px); padding:0 26px; max-width:680px;
+  font:italic 600 clamp(26px,6.6vw,43px)/1.23 'Cormorant Garamond',Georgia,serif;
+  color:#785020; letter-spacing:-.015em; text-wrap:balance;
+}
+#historia .historia-frase span { display:block; margin-top:.65em; font-size:.9em; }
+#historia .historia-retrato { width:min(100%,660px); margin:0 auto; }
+#historia .historia-retrato img { display:block; width:100%; height:auto; max-width:none; margin:0; border:0; box-shadow:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%); }
+#celebracao.celebracao-bodas {
+  min-height:100svh; display:grid; align-items:center;
+  padding:clamp(50px,10vw,110px) 22px clamp(55px,10vw,105px);
+  background:linear-gradient(to bottom,var(--ouro-transicao) 0%,#e6c990 19%,#f2e4c9 43%,#e9d3a6 76%,#b89554 100%);
+}
+#celebracao.celebracao-bodas::before {
+  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:url('./fundo-local.webp') center center / cover no-repeat;
+  opacity:.20; mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);
+}
+#celebracao .celebracao-conteudo { display:flex; flex-direction:column; align-items:center; gap:clamp(26px,7vw,56px); width:100%; max-width:1080px; margin:auto; }
+#celebracao .celebracao-data { width:100%; min-width:0; padding:0; }
+#celebracao .celebracao-data time { display:flex; flex-direction:column; align-items:center; gap:6px; font-style:normal; }
+#celebracao .data-escrita { display:block; font:600 clamp(28px,7.5vw,48px)/1.15 'Cormorant Garamond',Georgia,serif; color:#714a20; text-wrap:balance; }
+#celebracao .hora-escrita { display:block; font:500 clamp(23px,5.9vw,32px)/1.2 'Cormorant Garamond',Georgia,serif; color:#815920; }
+#celebracao .celebracao-espaco { width:100%; min-width:0; position:relative; isolation:isolate; display:grid; align-items:center; justify-items:center; padding:24px 8px; min-height:250px; box-sizing:border-box; }
+#celebracao .local-ilustracao {
+  position:absolute; inset:0; z-index:-1; width:100%; height:100%; max-width:none; object-fit:contain; opacity:.26; mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 25%,#000 55%,transparent 80%);
+  mask-image:radial-gradient(ellipse at center,#000 25%,#000 55%,transparent 80%);
+}
+#celebracao .local-conteudo { width:100%; display:flex; flex-direction:column; align-items:center; gap:17px; }
+#celebracao .local-rotulo { font:600 25px/1.15 'Cormorant Garamond',Georgia,serif; color:#714a20; margin:0; padding:0; }
+#celebracao .local-logo { display:block; width:min(100%,310px); height:auto; margin:0; filter:none; border:0; box-shadow:none; }
+#celebracao #mapa:not([hidden]) { display:inline-flex; flex-direction:column; align-items:center; gap:5px; padding:10px 15px; color:#714a20; text-decoration:none; font:500 10px/1.4 Montserrat,Arial,sans-serif; letter-spacing:.05em; border:1px solid rgba(113,74,32,.45); border-radius:18px; background:rgba(255,248,230,.58); }
+#celebracao #contagem:not([hidden]) { display:block; margin:0; padding:12px 24px; border:1px solid rgba(132,90,28,.55); border-radius:12px; background:rgba(217,177,91,.25); color:#68451d; font:600 clamp(19px,5vw,25px)/1.2 'Cormorant Garamond',Georgia,serif; box-shadow:inset 0 0 0 1px rgba(255,248,230,.24); }
+#celebracao [hidden], #presenca [hidden] { display:none!important; }
+/* Quarta página: ouro envelhecido, sem sacrificar a leitura do formulário. */
+#presenca.bloco { box-sizing:border-box; max-width:none; width:100%; min-height:90svh; margin:0; border:0; padding:clamp(65px,11vw,120px) 25px; text-align:center;
+  background:linear-gradient(to bottom,#b89554 0%,#93713e 20%,#725126 75%,#64451f 100%); color:#fff6e3; }
+#presenca h2 { font:600 clamp(35px,8vw,56px)/1.12 'Cormorant Garamond',Georgia,serif; color:#fff6e3; margin:0 0 15px; }
+#presenca .presenca-frase { color:#fff0d2; font:italic 500 clamp(22px,5vw,30px)/1.25 'Cormorant Garamond',Georgia,serif; max-width:560px; margin:0 auto 35px; }
+#presenca #formulario:not([hidden]) { display:grid; grid-template-columns:1fr; gap:18px; width:100%; max-width:440px; margin:0 auto; text-align:left; }
+#presenca label { display:flex; flex-direction:column; gap:8px; color:#fff6e3; font:500 14px/1.5 Montserrat,Arial,sans-serif; }
+#presenca input { box-sizing:border-box; width:100%; min-width:0; margin:0; padding:13px 14px; border:1px solid #e2c68d; border-radius:7px; background:#fff8ea; color:#4f361c; font:16px/1.4 Montserrat,Arial,sans-serif; }
+#presenca button.botao { width:100%; margin:10px 0 0; padding:14px 20px; border-radius:30px; border:1px solid #f0d7a5; background:#ebd09a; color:#513411; font:600 14px/1.5 Montserrat,Arial,sans-serif; }
+#presenca #resposta, #presenca #aguarde { color:#fff6e3; max-width:480px; margin:24px auto; font:600 23px/1.3 'Cormorant Garamond',Georgia,serif; }
+footer { background:#64451f; color:#f8e8ca; border:0; }
+@media(min-width:800px) {
+  #historia .historia-conteudo { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:30px; padding:0 36px; box-sizing:border-box; }
+  #historia .historia-retrato { grid-column:1; grid-row:1; align-self:end; }
+  #historia .historia-frase { grid-column:2; grid-row:1; margin:0; padding:0; }
+  #celebracao .celebracao-conteudo { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); column-gap:55px; row-gap:30px; }
+  #celebracao .celebracao-data { grid-column:1; grid-row:1; align-self:center; }
+  #celebracao .celebracao-espaco { grid-column:2; grid-row:1; min-height:330px; }
+  #celebracao #contagem { grid-column:1 / -1; justify-self:center; }
+}
+
+/* Eco botânico discreto na passagem para a celebração. */
+#historia.historia-bodas::before {
+  content:''; position:absolute; z-index:-1; pointer-events:none;
+  left:0; bottom:0; width:clamp(135px,40vw,360px); height:clamp(130px,35vw,310px);
+  background:url('./capa-mobile.webp') right top / 190% auto no-repeat;
+  transform:rotate(180deg); mix-blend-mode:multiply; opacity:.30;
+  -webkit-mask-image:radial-gradient(ellipse at top right,#000 5%,#000 22%,transparent 72%);
+  mask-image:radial-gradient(ellipse at top right,#000 5%,#000 22%,transparent 72%);
+}
+#celebracao #mapa:focus-visible,#presenca button:focus-visible {outline:2px solid currentColor;outline-offset:4px;}
