@@ -4,14 +4,28 @@
 <title>Edna &amp; Rauflin · Bodas de Ouro</title>
 <meta name="description" content="Celebre as bodas de ouro de Edna e Rauflin em 16 de janeiro de 2027.">
 <link rel="stylesheet" href="./estilo.css?v=8ef8e40180">
-<script defer src="./config.js?v=09bde83e20"></script><script defer src="./convite.js?v=20261208"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Montserrat:wght@400;500&display=swap">
+<link rel="stylesheet" href="./capa.css?v=20261208-3">
+<script defer src="./config.js?v=09bde83e20"></script><script defer src="./convite.js?v=20261208-3"></script>
 <header><a href="#inicio" aria-label="Edna e Rauflin, início">E <i>&amp;</i> R</a><nav><a href="#celebracao">A celebração</a><a href="#presenca">Sua presença</a></nav></header>
 <main>
-<section class="hero" id="inicio">
-<picture hidden id="capa"><source media="(min-width: 800px)"><img alt=""></picture>
-<div class="papel"><p class="legenda">Bodas de ouro</p><h1>Edna <i>&amp;</i> Rauflin</h1>
-<p class="convite">São cinquenta anos de casamento.<br>Venha celebrar essa história com a gente!</p>
-<p class="dateline">16 · 01 · 2027</p><a class="botao" href="#presenca">Confirmar presença</a></div>
+<section class="capa-bodas" id="inicio" aria-label="Bodas de Ouro de Edna e Rauflin">
+  <!-- Elemento preservado para compatibilidade com o convite.js existente. -->
+  <div class="capa-legado" hidden><picture hidden id="capa"><source media="(min-width: 800px)"><img alt=""></picture></div>
+  <div class="capa-composicao">
+    <img class="capa-monograma" src="./monograma.png" alt="E e R" width="1340" height="586" fetchpriority="high">
+    <div class="capa-marco">
+      <span class="capa-numero">50</span>
+      <p class="capa-anos">anos de amor</p>
+    </div>
+    <div class="capa-assinatura">
+      <h1>Edna <span>&amp;</span> Rauflin</h1>
+      <p>BODAS DE OURO</p>
+    </div>
+    <a class="capa-descer" href="#celebracao" aria-label="Ver detalhes da celebração"><span>Deslize para descobrir</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
 </section>
 <section id="celebracao" class="bloco"><h2>A celebração</h2>
 <p><time datetime="2027-01-16T18:00:00-03:00">Sábado, 16 de janeiro de 2027 · 18h</time><br>Espaço Matos Festas</p>
