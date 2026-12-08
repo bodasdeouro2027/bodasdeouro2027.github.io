@@ -32,7 +32,7 @@ if (config.formulario) {
       if (recibo.ok !== true || recibo.chave !== envio.chave) throw Error();
       form.hidden = true;
       mensagem.textContent = "Presença confirmada para " + envio.quantidade +
-        (envio.quantidade === 1 ? " pessoa. Até o dia 16!" : " pessoas. Até o dia 16!");
+        (envio.quantidade === 1 ? " pessoa. Nos vemos dia 16/01!" : " pessoas. Nos vemos dia 16/01!");
     } catch {
       mensagem.textContent = "Não recebemos a confirmação. Tente novamente nesta página.";
       botao.textContent = "Tentar novamente";
