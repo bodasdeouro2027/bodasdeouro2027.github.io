@@ -312,6 +312,6 @@ body.envelope-ativo:not(.revelando) .capa-bodas * {animation-play-state:paused!i
 
 @media (max-width:799px) and (orientation:portrait) {
   #inicio.capa-bodas .capa-monograma {
-    margin-top:calc(clamp(18px,3.5svh,36px) + 14svh);
+    margin-top:calc(clamp(18px,3.5svh,36px) + 29svh);
   }
 }
