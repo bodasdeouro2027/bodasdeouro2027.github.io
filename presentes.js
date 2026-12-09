@@ -9,12 +9,28 @@
   const status = area.querySelector('.orientacao');
   let payload = '';
 
+  const numero = area.querySelector('#pix-numero');
+  const cpf = numero.textContent.replace(/\D/g, '');
+  area.querySelector('#copiar-cpf').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(cpf);
+      status.textContent = 'CPF copiado.';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(numero);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Selecione e copie o CPF acima.';
+    }
+  });
+
   function tag(id, value) {
     return id + String(value.length).padStart(2, '0') + value;
   }
 
   function pix(amount) {
-    const account = tag('00', 'br.gov.bcb.pix') + tag('01', '02619304601');
+    const account = tag('00', 'br.gov.bcb.pix') + tag('01', cpf);
     const data = tag('00', '01') + tag('26', account) + tag('52', '0000') +
       tag('53', '986') + tag('54', amount) + tag('58', 'BR') +
       tag('59', 'EDNA M BATISTA VALADARES') + tag('60', 'LAGOA SANTA') +

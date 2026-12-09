@@ -38,7 +38,7 @@
 @media(max-width:799px){
   #celebracao .celebracao-espaco {padding-bottom:0;}
 }
-#celebracao #presentes {grid-column:1/-1;justify-self:center;margin:-8px auto 0;}
+#celebracao #presentes {grid-column:1/-1;justify-self:center;margin:16px auto 0;}
 #presentes summary {cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;width:fit-content;max-width:100%;margin:auto;list-style:none;}
 #presentes summary::-webkit-details-marker {display:none;}
 #presentes summary img {width:clamp(105px,30vw,140px);height:auto;filter:drop-shadow(0 4px 3px #63421855);}
@@ -59,11 +59,13 @@
 #pix-qr svg {display:block;width:100%;height:auto;}
 #pix-livre {display:block;margin:12px 0;}
 #pix-valor,#pix-manual {box-sizing:border-box;display:block;width:100%;margin-top:5px;padding:10px;font-size:16px;}
-#presentes #pix-copiar {background:#65471e;color:#fff6dd;border:1px solid #bd9957;border-radius:20px;padding:10px 18px;cursor:pointer;}
+#presentes .pix-chave {border-top:1px solid #dfcba3;margin-top:18px;padding-top:16px;}
+#presentes .pix-chave p {margin:8px 0;}
+#presentes #pix-copiar,#presentes #copiar-cpf {background:#65471e;color:#fff6dd;border:1px solid #bd9957;border-radius:20px;padding:10px 18px;cursor:pointer;}
 #presentes [hidden] {display:none!important;}
 </style>
 <script defer src="./qr-local.js"></script>
-<script defer src="./presentes.js?v=pix-qr1"></script>
+<script defer src="./presentes.js?v=pix-cpf2"></script>
 </head><body>
 <section id="envelope-abertura" class="envelope-intro" hidden aria-label="Abertura do convite">
   <div class="envelope-folhas">
@@ -95,7 +97,7 @@
 <section id="historia" class="historia-bodas" aria-label="Nossa história">
   <div class="historia-conteudo">
     <p class="historia-frase">Ao longo dos anos, construímos uma família, compartilhamos sonhos e colecionamos memórias. Agora, queremos celebrar essa história ao lado de vocês.</p>
-    <div class="historia-retrato"><img src="./edna-rauflin.png" alt="Edna e Rauflin juntos" width="1199" height="1312" decoding="async"></div>
+    <div class="historia-retrato"><img src="./edna-rauflin.png?v=recorte2" alt="Edna e Rauflin juntos" width="1199" height="1312" decoding="async"></div>
   </div>
 </section>
 <section id="celebracao" class="celebracao-bodas" aria-label="Data, horário e local">
@@ -132,6 +134,12 @@
 <p>Edna Maria Batista Valadares · Santander</p>
 <button type="button" class="botao" id="pix-copiar">Copiar Pix</button>
 <textarea hidden readonly aria-label="Pix Copia e Cola" id="pix-manual"></textarea>
+</div>
+<div class="pix-chave">
+<strong>Pix pela chave CPF</strong>
+<p>CPF: <span id="pix-numero">026.193.046-01</span><br>Titular: Edna Maria Batista Valadares<br>Banco: Santander</p>
+<button type="button" id="copiar-cpf">Copiar CPF</button>
+<p>No aplicativo do banco, escolha Pix por CPF e informe o valor do presente.</p>
 </div>
 <p class="orientacao" role="status"></p>
 </div>
