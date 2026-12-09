@@ -22,24 +22,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500&display=swap">
-<link rel="stylesheet" href="./capa.css?v=20261208-13">
+<link rel="stylesheet" href="./capa.css?v=folhas-1">
 <script defer src="./config.js?v=09bde83e20"></script><script defer src="./convite.js?v=20261208-10"></script>
-<script defer src="./abertura.js?v=20261208-13"></script>
+<script defer src="./abertura.js?v=folhas-1"></script>
 </head><body>
 <section id="envelope-abertura" class="envelope-intro" hidden aria-label="Abertura do convite">
-  <p class="envelope-copy">UM CONVITE ESPECIAL</p>
-  <div class="envelope-stage">
-    <img class="envelope-layer l1" src="./01_envelope_base.png" alt="" draggable="false">
-    <img class="envelope-layer l2" src="./02_carta.png" alt="" draggable="false">
-    <img class="envelope-layer l3" src="./03_envelope_frente.png" alt="" draggable="false">
-    <img class="envelope-layer l4" src="./04_aba.png" alt="" draggable="false">
-    <img class="envelope-layer l5" src="./05_fita.png" alt="" draggable="false">
-    <img class="envelope-layer l6" src="./06_laco_esquerda.png" alt="" draggable="false">
-    <img class="envelope-layer l7" src="./07_laco_direita.png" alt="" draggable="false">
-    <img class="envelope-layer l8" src="./08_no_central.png" alt="" draggable="false">
-    <button class="envelope-touch" id="abrir-envelope" type="button" aria-label="Toque para abrir o convite"></button>
+  <div class="papel">
+    <div class="dobra frente"></div>
+    <div class="dobra aba"></div>
+    <div class="fecho">
+      <p>Um convite especial</p>
+      <button id="abrir-envelope" aria-label="Abrir o convite de Edna e Rauflin" type="button"><img src="./selo-er.webp" alt="" draggable="false"></button>
+      <button id="abrir-envelope-texto" type="button">Toque no selo para abrir</button>
+    </div>
   </div>
-  <button class="envelope-hint" type="button" id="abrir-envelope-texto">Toque para abrir</button>
 </section>
 <main id="convite-principal">
 <div class="abertura-bodas">
@@ -84,8 +80,8 @@
 <section id="presenca" class="bloco"><h2>Confirme sua presença</h2>
 <p id="aguarde">As confirmações abrem em breve.</p>
 <form id="formulario" hidden>
-<label><span class="campo-rotulo">Seu nome completo:</span><input name="nome" autocomplete="name" maxlength="120" required></label>
-<label><span class="campo-rotulo">Quantidade de pessoas (incluindo você):</span><input name="quantidade" type="number" inputmode="numeric" min="1" step="1" required></label>
+<label for="nome-convidado"><span>Seu nome completo:</span><input id="nome-convidado" name="nome" autocomplete="name" maxlength="120" required></label>
+<label for="quantidade-convidados"><span>Quantidade de pessoas (incluindo você):</span><input id="quantidade-convidados" name="quantidade" type="number" inputmode="numeric" min="1" step="1" required></label>
 <button class="botao" type="submit">Confirmar presença</button>
 </form>
 <p id="resposta" role="status"></p>

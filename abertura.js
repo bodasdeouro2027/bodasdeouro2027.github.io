@@ -18,7 +18,7 @@
     if (encerrado || intro.classList.contains('opening')) return;
     intro.classList.add('opening');
     open.disabled = hint.disabled = true;
-    timer = setTimeout(concluir, reduced ? 0 : 2700);
+    timer = setTimeout(concluir, reduced ? 0 : 1900);
   }
   if (intro && main && open && hint) {
     intro.hidden = false; main.inert = true;
