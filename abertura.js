@@ -8,17 +8,19 @@
   function concluir() {
     if (encerrado) return;
     encerrado = true; clearTimeout(timer);
-    intro.classList.add('envelope-saindo');
-    document.body.classList.remove('envelope-ativo');
+    intro.hidden = true;
+    document.body.classList.remove('envelope-ativo','revelando');
     main.inert = false;
     window.scrollTo(0, 0);
-    setTimeout(() => { intro.hidden = true; main.setAttribute('tabindex','-1'); main.focus({preventScroll:true}); }, reduced ? 0 : 550);
+    main.setAttribute('tabindex','-1');
+    main.focus({preventScroll:true});
   }
   function abrir() {
     if (encerrado || intro.classList.contains('opening')) return;
     intro.classList.add('opening');
+    document.body.classList.add('revelando');
     open.disabled = hint.disabled = true;
-    timer = setTimeout(concluir, reduced ? 0 : 1900);
+    timer = setTimeout(concluir, reduced ? 0 : 5050);
   }
   if (intro && main && open && hint) {
     intro.hidden = false; main.inert = true;

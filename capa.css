@@ -258,13 +258,13 @@ footer { background:#64451f; color:#f8e8ca; border:0; }
 
 #envelope-abertura[hidden] {display:none;}
 body.envelope-ativo {overflow:hidden;}
-body.envelope-ativo .capa-bodas * {animation-play-state:paused!important;}
-#envelope-abertura {position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#eee2d0 url('./textura-papel.webp') center/640px;overflow:hidden;transition:opacity .55s;}
-#envelope-abertura.envelope-saindo {opacity:0;pointer-events:none;}
-.papel {position:relative;width:min(100%,72vh);height:100%;background:#f4e9d8;overflow:hidden;perspective:1200px;}
+body.envelope-ativo:not(.revelando) .capa-bodas * {animation-play-state:paused!important;}
+#envelope-abertura {position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#eee2d0 url('./textura-papel.webp') center/640px;overflow:hidden;}
+#envelope-abertura.opening {background:transparent;}
+.envelope-folhas {position:relative;width:min(100%,72vh);height:100%;background:transparent;overflow:hidden;perspective:1200px;}
 .dobra {position:absolute;inset:0;background:url('./envelope-folhas.webp') center/100% 100% no-repeat;}
-.aba {clip-path:polygon(0 0,100% 0,100% 32%,54% 56.5%,52% 57.15%,50% 57.4%,48% 57.15%,46% 56.5%,0 32%);transform-origin:50% 0;backface-visibility:hidden;transition:transform .95s .45s ease-in;}
-.frente {clip-path:polygon(0 32%,46% 56.5%,48% 57.15%,50% 57.4%,52% 57.15%,54% 56.5%,100% 32%,100% 100%,0 100%);transition:transform .9s 1s ease-in;}
+.aba {clip-path:polygon(0 0,100% 0,100% 32%,54% 56.5%,52% 57.15%,50% 57.4%,48% 57.15%,46% 56.5%,0 32%);transform-origin:50% 0;backface-visibility:hidden;transition:transform 1.65s 1.65s cubic-bezier(.42,0,.35,1);}
+.frente {clip-path:polygon(0 32%,46% 56.5%,48% 57.15%,50% 57.4%,52% 57.15%,54% 56.5%,100% 32%,100% 100%,0 100%);transform-origin:50% 100%;transition:transform 1.65s 3.35s cubic-bezier(.42,0,.35,1);}
 .fecho {position:absolute;left:50%;top:55%;width:clamp(84px,32%,210px);transform:translate(-50%,-50%);text-align:center;}
 .fecho p,.fecho #abrir-envelope-texto {position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;color:#634920;transition:opacity .25s;}
 .fecho p {bottom:100%;margin:0 0 10px;font:500 clamp(11px,2.8vw,15px)/1.5 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;}
@@ -273,12 +273,20 @@ body.envelope-ativo .capa-bodas * {animation-play-state:paused!important;}
 #abrir-envelope img {display:block;width:100%;height:auto;filter:drop-shadow(1px 4px 3px #65481c66);}
 #abrir-envelope-texto {top:100%;margin-top:4px;font:italic 600 clamp(20px,5vw,28px)/1.2 Georgia,serif;}
 .opening .fecho p,.opening #abrir-envelope-texto {opacity:0;}
-.opening #abrir-envelope img {animation:soltar-selo .84s ease-in forwards;}
-.opening .aba {transform:rotateX(105deg);}
-.opening .frente {transform:translateY(100%);}
-@keyframes soltar-selo {
-  35% {transform:translateY(-4%) rotate(-7deg) scale(1.09);filter:drop-shadow(5px 14px 8px #65481c55);}
-  to {transform:translateY(-24%) rotate(-14deg) scale(1.65);filter:blur(3px);opacity:0;}
+#abrir-envelope {perspective:700px;overflow:visible;}
+#abrir-envelope:disabled {opacity:1;}
+.opening #abrir-envelope img {
+  transform-origin:18% 85%;
+  animation:descolar 1.6s both;
+}
+.opening .aba {transform:rotateX(98deg);}
+.opening .frente {transform:rotateX(-98deg);}
+@keyframes descolar {
+  0% {transform:rotateY(0) rotateX(0);}
+  28% {transform:rotateY(-30deg) rotateX(12deg) rotate(-3deg);filter:drop-shadow(5px 6px 3px #69451480);}
+  51% {transform:translate(2%,-3%) rotateY(-50deg) rotateX(16deg) rotate(-8deg);filter:drop-shadow(11px 14px 6px #69451466);}
+  70% {transform:translate(13%,-15%) rotateY(-24deg) rotate(-15deg) scale(1.08);filter:drop-shadow(16px 22px 9px #69451455);}
+  100% {transform:translate(85vw,-60vh) rotate(14deg) scale(1.16);filter:drop-shadow(21px 30px 12px #69451444);}
 }
 @media(prefers-reduced-motion:reduce){#envelope-abertura,#envelope-abertura *{animation:none!important;transition:none!important;}}
 /* Revisão de 08/12: envelope sem margens transparentes na composição,
@@ -295,3 +303,9 @@ body.envelope-ativo .capa-bodas * {animation-play-state:paused!important;}
 #presenca #formulario input {width:100%;min-height:49px;}
 #presenca .presenca-frase {margin:auto auto 0;padding-top:clamp(54px,10svh,105px);}
 #envelope-abertura button:focus-visible {outline:2px solid #765e3b;outline-offset:4px;}
+
+#inicio.capa-bodas {min-height:0;padding-top:clamp(32px,11svh,112px);padding-bottom:0;}
+#inicio.capa-bodas .capa-marco {margin:0;}
+#inicio.capa-bodas .capa-monograma {margin:clamp(18px,3.5svh,36px) auto 0;padding:0;}
+#historia.historia-bodas {min-height:0;align-items:start;padding-top:clamp(14px,2.5svh,26px);}
+#historia .historia-conteudo {margin:0 auto;}
