@@ -12,7 +12,7 @@ if (config.formulario) {
     if (botao.disabled) return;
     const nome = form.elements.nome.value.trim();
     if (!nome) {
-      mensagem.textContent = "Informe o nome de quem foi convidado.";
+      mensagem.textContent = "Informe o nome conforme o convite.";
       form.elements.nome.focus();
       return;
     }
