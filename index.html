@@ -34,7 +34,26 @@
 <style>
 #historia .historia-retrato img {object-fit:contain;object-position:center;}
 #presentes {box-sizing:border-box;width:min(100%,30rem);margin:1rem auto;text-align:center;}
-#presentes summary {cursor:pointer;display:list-item;list-style-position:inside;width:fit-content;margin:auto;padding:.7rem 1.35rem;border:1px solid #ab884e;border-radius:2rem;background:#fbf4e8;color:#513b24;font:600 1.22rem "Cormorant Garamond",Georgia,serif;}
+#celebracao #contagem:not([hidden]) {gap:5px;}
+#celebracao #contagem .contador-cartoes {gap:5px;}
+#celebracao #contagem .contador-cartao {width:clamp(38px,10vw,48px);min-height:41px;padding:3px;gap:1px;border-radius:8px;}
+#celebracao #contagem .contador-cartao b {font-size:20px;}
+#celebracao #contagem .contador-cartao span {font-size:10px;}
+#celebracao #contagem .contador-titulo {font-size:16px;}
+@media(max-width:799px){
+  #celebracao .celebracao-espaco {padding-bottom:0;}
+  #celebracao #contagem {margin-top:-20px;}
+}
+#celebracao #presentes {grid-column:1/-1;justify-self:center;margin:-8px auto 0;}
+#presentes summary {cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;width:fit-content;max-width:100%;margin:auto;list-style:none;}
+#presentes summary::-webkit-details-marker {display:none;}
+#presentes summary img {width:clamp(105px,30vw,140px);height:auto;filter:drop-shadow(0 4px 3px #63421855);}
+#presentes summary span {display:block;padding:6px 15px;color:#4c2814;background:linear-gradient(115deg,#fff5dc,#f4dfb6);border:2px solid #b8822c;border-radius:13px;box-shadow:inset 0 0 0 1px #fff4d5,0 2px 3px #71471138;font:500 clamp(17px,4.5vw,22px)/1.25 Montserrat,Arial,sans-serif;}
+#presentes summary:focus-visible {outline:2px solid #603d14;outline-offset:5px;border-radius:8px;}
+@media(prefers-reduced-motion:no-preference){
+  #presentes:not([open]) summary img {animation:pulo-presente 3.2s ease-in-out infinite;}
+}
+@keyframes pulo-presente {0%,36%,100% {transform:translateY(0);} 17% {transform:translateY(-6px);}}
 #presentes .lista {margin:.8rem auto;padding:1.2rem;background:#fffaf2;color:#503c28;border:1px solid #dac8a9;border-radius:1rem;font:400 .9rem/1.6 Montserrat,Arial,sans-serif;}
 #presentes .lista p {color:inherit;font:inherit;margin:0 0 .7rem;}
 #presentes select {box-sizing:border-box;width:100%;padding:.8rem .35rem;font:inherit;color:#503c28;background:white;border:1px solid #ab884e;border-radius:.45rem;}
@@ -93,19 +112,8 @@
       </div>
     </div>
     <div id="contagem" aria-label="Tempo até a celebração" hidden></div>
-  </div>
-</section>
-</div>
-<section id="presenca" class="bloco"><h2>Confirme sua presença</h2>
-<p id="aguarde">As confirmações abrem em breve.</p>
-<form id="formulario" hidden>
-<label for="nome-convidado"><span>Seu nome completo:</span><input id="nome-convidado" name="nome" autocomplete="name" maxlength="120" required></label>
-<label for="quantidade-convidados"><span>Quantidade de pessoas (incluindo você):</span><input id="quantidade-convidados" name="quantidade" type="number" inputmode="numeric" min="1" step="1" required></label>
-<button class="botao" type="submit">Confirmar presença</button>
-</form>
-<p id="resposta" role="status"></p>
 <details id="presentes">
-<summary>Presentear o casal</summary>
+<summary><img src="./presente.webp" width="266" height="282" alt=""><span>Presentear o casal</span></summary>
 <div class="lista">
 <p>Sua presença já é um presente para nós. Se quiser nos presentear também, escolha um momento simbólico para celebrarmos juntos. O presente será recebido pelo Pix.</p>
 <label for="momento-presente">Escolha seu presente</label>
@@ -122,6 +130,18 @@
 <button type="button" class="botao" hidden>Copiar chave Pix</button>
 </div>
 </details>
+  </div>
+</section>
+</div>
+<section id="presenca" class="bloco"><h2>Confirme sua presença</h2>
+<p id="aguarde">As confirmações abrem em breve.</p>
+<form id="formulario" hidden>
+<label for="nome-convidado"><span>Seu nome completo:</span><input id="nome-convidado" name="nome" autocomplete="name" maxlength="120" required></label>
+<label for="quantidade-convidados"><span>Quantidade de pessoas (incluindo você):</span><input id="quantidade-convidados" name="quantidade" type="number" inputmode="numeric" min="1" step="1" required></label>
+<button class="botao" type="submit">Confirmar presença</button>
+</form>
+<p id="resposta" role="status"></p>
+
 <p class="presenca-frase">Será uma alegria ter você conosco nesse dia tão especial.</p>
 </section>
 </main><footer>Edna &amp; Rauflin · Bodas de Ouro<small class="credito-design">Criado por <a href="https://www.instagram.com/dabivisualdesign/" target="_blank" rel="noopener noreferrer">@dabivisualdesign</a></small></footer>
