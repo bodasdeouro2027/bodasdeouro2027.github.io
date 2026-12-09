@@ -310,8 +310,29 @@ body.envelope-ativo:not(.revelando) .capa-bodas * {animation-play-state:paused!i
 #historia.historia-bodas {min-height:0;align-items:start;padding-top:clamp(14px,2.5svh,26px);}
 #historia .historia-conteudo {margin:0 auto;}
 
+
+#inicio.capa-bodas .capa-composicao {
+  --intervalo-nomes:calc((clamp(24px,5svh,54px) + clamp(18px,3.5svh,36px)) / 2);
+}
 @media (max-width:799px) and (orientation:portrait) {
-  #inicio.capa-bodas .capa-monograma {
-    margin-top:calc(clamp(18px,3.5svh,36px) + 29svh);
+  #inicio.capa-bodas .capa-composicao {
+    --intervalo-nomes:calc((clamp(24px,5svh,54px) + clamp(18px,3.5svh,36px) + 29svh) / 2);
   }
 }
+#inicio.capa-bodas .capa-assinatura,
+#inicio.capa-bodas .capa-monograma {margin-top:var(--intervalo-nomes);}
+#celebracao .hora-escrita {font-size:clamp(38px,9.6vw,54px);font-weight:700;color:#56320e;text-shadow:none;}
+#celebracao .local-ilustracao {opacity:.085;}
+#celebracao .nome-local {margin:0;color:#59350f;font:italic 600 clamp(38px,9vw,62px)/1.08 'Cormorant Garamond',Georgia,serif;}
+#celebracao .nome-local span {display:block;margin-top:.16em;font-size:.58em;}
+#presenca #resposta:not(:empty) {
+  box-sizing:border-box;width:min(100%,450px);padding:20px 18px;border:1px solid #dfc58e;
+  border-radius:14px;background:#fff5dc;color:#57370d;box-shadow:0 6px 18px #42290726;
+  font:600 clamp(16px,4vw,20px)/1.45 Montserrat,Arial,sans-serif;text-align:center;
+}
+#presenca #resposta[data-estado="confirmado"] {background:#f7faed;border-color:#c3ce9f;color:#344727;}
+#presenca #resposta strong {display:block;font-size:1.14em;}
+#presenca #resposta small {display:block;margin-top:.45em;font-size:.91em;font-weight:500;}
+#presenca #resposta[data-estado="enviando"]::before {content:"";display:inline-block;width:.85em;height:.85em;margin-right:.6em;border:2px solid #dec999;border-top-color:#785221;border-radius:50%;animation:girar-status .9s linear infinite;}
+@keyframes girar-status {to {transform:rotate(360deg);}}
+@media(prefers-reduced-motion:reduce){#presenca #resposta::before {animation:none;}}

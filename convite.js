@@ -19,6 +19,7 @@ if (config.formulario) {
     envio ??= {nome, quantidade:form.elements.quantidade.valueAsNumber, chave:crypto.randomUUID()};
     form.elements.nome.readOnly = form.elements.quantidade.readOnly = true;
     botao.disabled = true;
+    mensagem.dataset.estado = "enviando";
     mensagem.textContent = "Registrando sua presença…";
     const controle = new AbortController();
     const prazo = setTimeout(() => controle.abort(), 45000);
@@ -31,9 +32,15 @@ if (config.formulario) {
       const recibo = await resposta.json();
       if (recibo.ok !== true || recibo.chave !== envio.chave) throw Error();
       form.hidden = true;
-      mensagem.textContent = "Presença confirmada para " + envio.quantidade +
-        (envio.quantidade === 1 ? " pessoa. Nos vemos dia 16/01!" : " pessoas. Nos vemos dia 16/01!");
+      mensagem.dataset.estado = "confirmado";
+      const titulo = document.createElement("strong");
+      titulo.textContent = "Presença confirmada para " + envio.quantidade +
+        (envio.quantidade === 1 ? " pessoa." : " pessoas.");
+      const despedida = document.createElement("small");
+      despedida.textContent = "Nos vemos dia 16/01!";
+      mensagem.replaceChildren(titulo, despedida);
     } catch {
+      mensagem.dataset.estado = "erro";
       mensagem.textContent = "Não recebemos a confirmação. Tente novamente nesta página.";
       botao.textContent = "Tentar novamente";
       botao.disabled = false;
@@ -48,7 +55,7 @@ if (config.capaMobile || config.capaDesktop) {
   picture.querySelector("img").src = config.capaMobile || config.capaDesktop;
   picture.hidden = false;
 }
-// Contagem real até o início da festa, sem exibir segundos.
+// Contagem real até o início da festa.
 const contagem = porId("contagem");
 const dataEvento = new Date(document.querySelector("time").dateTime).getTime();
 const tituloContagem = document.createElement("div");
@@ -56,7 +63,7 @@ tituloContagem.className = "contador-titulo";
 tituloContagem.textContent = "Faltam:";
 const cartoes = document.createElement("div");
 cartoes.className = "contador-cartoes";
-const valoresContagem = ["Dias", "Horas", "Min"].map(rotulo => {
+const valoresContagem = ["Dias", "Horas", "Min", "Seg"].map(rotulo => {
   const cartao = document.createElement("div");
   cartao.className = "contador-cartao";
   const valor = document.createElement("b");
@@ -76,8 +83,9 @@ function atualizar() {
     return;
   }
   contagem.hidden = false;
-  const minutos = Math.ceil(restante / 60000);
-  const numeros = [Math.floor(minutos/1440), Math.floor(minutos/60)%24, minutos%60];
+  const segundos = Math.ceil(restante / 1000);
+  const minutos = Math.floor(segundos / 60);
+  const numeros = [Math.floor(minutos/1440), Math.floor(minutos/60)%24, minutos%60, segundos%60];
   valoresContagem.forEach((v,i) => v.textContent = String(numeros[i]).padStart(2,"0"));
 }
 atualizar();
