@@ -309,3 +309,9 @@ body.envelope-ativo:not(.revelando) .capa-bodas * {animation-play-state:paused!i
 #inicio.capa-bodas .capa-monograma {margin:clamp(18px,3.5svh,36px) auto 0;padding:0;}
 #historia.historia-bodas {min-height:0;align-items:start;padding-top:clamp(14px,2.5svh,26px);}
 #historia .historia-conteudo {margin:0 auto;}
+
+@media (max-width:799px) and (orientation:portrait) {
+  #inicio.capa-bodas .capa-monograma {
+    margin-top:calc(clamp(18px,3.5svh,36px) + 14svh);
+  }
+}
