@@ -31,6 +31,19 @@
 .credito-design a {color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:4px 0;}
 .credito-design a:focus-visible {outline:2px solid currentColor;outline-offset:2px;}
 </style>
+<style>
+#historia .historia-retrato img {object-fit:contain;object-position:center;}
+#presentes {box-sizing:border-box;width:min(100%,30rem);margin:1rem auto;text-align:center;}
+#presentes summary {cursor:pointer;display:list-item;list-style-position:inside;width:fit-content;margin:auto;padding:.7rem 1.35rem;border:1px solid #ab884e;border-radius:2rem;background:#fbf4e8;color:#513b24;font:600 1.22rem "Cormorant Garamond",Georgia,serif;}
+#presentes .lista {margin:.8rem auto;padding:1.2rem;background:#fffaf2;color:#503c28;border:1px solid #dac8a9;border-radius:1rem;font:400 .9rem/1.6 Montserrat,Arial,sans-serif;}
+#presentes .lista p {color:inherit;font:inherit;margin:0 0 .7rem;}
+#presentes select {box-sizing:border-box;width:100%;padding:.8rem .35rem;font:inherit;color:#503c28;background:white;border:1px solid #ab884e;border-radius:.45rem;}
+#presentes code {overflow-wrap:anywhere;user-select:all;}
+#presentes .orientacao:not(:empty) {margin:.8rem 0;}
+#presentes button {margin:.5rem auto;padding:.6rem 1rem;}
+#presentes [hidden] {display:none;}
+</style>
+<script defer src="./presentes.js"></script>
 </head><body>
 <section id="envelope-abertura" class="envelope-intro" hidden aria-label="Abertura do convite">
   <div class="envelope-folhas">
@@ -62,7 +75,7 @@
 <section id="historia" class="historia-bodas" aria-label="Nossa história">
   <div class="historia-conteudo">
     <p class="historia-frase">Ao longo dos anos, construímos uma família, compartilhamos sonhos e colecionamos memórias. Agora, queremos celebrar essa história ao lado de vocês.</p>
-    <div class="historia-retrato"><img src="./casal.webp" alt="Edna e Rauflin juntos" width="1351" height="1164" decoding="async"></div>
+    <div class="historia-retrato"><img src="./edna-rauflin.jpeg" alt="Edna e Rauflin juntos" width="1199" height="1312" decoding="async"></div>
   </div>
 </section>
 <section id="celebracao" class="celebracao-bodas" aria-label="Data, horário e local">
@@ -91,6 +104,24 @@
 <button class="botao" type="submit">Confirmar presença</button>
 </form>
 <p id="resposta" role="status"></p>
+<details id="presentes">
+<summary>Presentear o casal</summary>
+<div class="lista">
+<p>Sua presença já é um presente para nós. Se quiser nos presentear também, escolha um momento simbólico para celebrarmos juntos. O presente será recebido pelo Pix.</p>
+<label for="momento-presente">Escolha seu presente</label>
+<select id="momento-presente">
+<option value="">Selecione uma opção</option>
+<option value="80">Café da manhã a dois — R$ 80</option>
+<option value="120">Um brinde aos 50 anos de casados — R$ 120</option>
+<option value="180">Jantar de aniversário de casamento — R$ 180</option>
+<option value="250">Um passeio a dois — R$ 250</option>
+<option value="livre">Escolher outro valor</option>
+</select>
+<p class="orientacao" role="status"></p>
+<code hidden></code>
+<button type="button" class="botao" hidden>Copiar chave Pix</button>
+</div>
+</details>
 <p class="presenca-frase">Será uma alegria ter você conosco nesse dia tão especial.</p>
 </section>
 </main><footer>Edna &amp; Rauflin · Bodas de Ouro<small class="credito-design">Criado por <a href="https://www.instagram.com/dabivisualdesign/" target="_blank" rel="noopener noreferrer">@dabivisualdesign</a></small></footer>
