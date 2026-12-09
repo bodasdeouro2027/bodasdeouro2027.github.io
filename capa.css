@@ -323,8 +323,6 @@ body.envelope-ativo:not(.revelando) .capa-bodas * {animation-play-state:paused!i
 #inicio.capa-bodas .capa-monograma {margin-top:var(--intervalo-nomes);}
 #celebracao .hora-escrita {font-size:clamp(38px,9.6vw,54px);font-weight:700;color:#56320e;text-shadow:none;}
 #celebracao .local-ilustracao {opacity:.085;}
-#celebracao .nome-local {margin:0;color:#59350f;font:italic 600 clamp(38px,9vw,62px)/1.08 'Cormorant Garamond',Georgia,serif;}
-#celebracao .nome-local span {display:block;margin-top:.16em;font-size:.58em;}
 #presenca #resposta:not(:empty) {
   box-sizing:border-box;width:min(100%,450px);padding:20px 18px;border:1px solid #dfc58e;
   border-radius:14px;background:#fff5dc;color:#57370d;box-shadow:0 6px 18px #42290726;
@@ -336,3 +334,16 @@ body.envelope-ativo:not(.revelando) .capa-bodas * {animation-play-state:paused!i
 #presenca #resposta[data-estado="enviando"]::before {content:"";display:inline-block;width:.85em;height:.85em;margin-right:.6em;border:2px solid #dec999;border-top-color:#785221;border-radius:50%;animation:girar-status .9s linear infinite;}
 @keyframes girar-status {to {transform:rotate(360deg);}}
 @media(prefers-reduced-motion:reduce){#presenca #resposta::before {animation:none;}}
+#celebracao .marca-local {
+  width:min(94%,350px);aspect-ratio:2048 / 445;overflow:hidden;margin-inline:auto;
+}
+#celebracao .marca-local .local-logo {
+  display:block;width:100%;height:auto;margin:0;
+  clip-path:polygon(0 0,100% 0,100% 64.6%,24% 64.6%,24% 36%,0 36%);
+}
+#presenca.bloco {padding-bottom:0;}
+#presenca #resposta:not(:empty) {margin-bottom:0;}
+#presenca .presenca-frase {
+  flex:1 0 auto;display:grid;align-content:center;text-align:center;
+  margin:0 auto;padding:clamp(26px,5svh,54px) 0;
+}
