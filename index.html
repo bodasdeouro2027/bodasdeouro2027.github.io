@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500&display=swap">
 <link rel="stylesheet" href="./capa.css?v=logo-6">
-<script defer src="./config.js?v=09bde83e20"></script><script defer src="./convite.js?v=detalhes-5"></script>
+<script defer src="./config.js?v=09bde83e20"></script><script defer src="./convite.js?v=presenca-nomes1"></script>
 <script defer src="./abertura.js?v=folhas-2"></script>
 <style>
 .credito-design {display:block;margin-top:5px;color:#eed9b7;font:400 12px/1.5 Montserrat,Arial,sans-serif;text-align:center;}
@@ -150,8 +150,7 @@
 <section id="presenca" class="bloco"><h2>Confirme sua presença</h2>
 <p id="aguarde">As confirmações abrem em breve.</p>
 <form id="formulario" hidden>
-<label for="nome-convidado"><span>Seu nome completo:</span><input id="nome-convidado" name="nome" autocomplete="name" maxlength="120" required></label>
-<label for="quantidade-convidados"><span>Quantidade de pessoas (incluindo você):</span><input id="quantidade-convidados" name="quantidade" type="number" inputmode="numeric" min="1" step="1" required></label>
+<label for="nome-convidado"><span>Nome de quem foi convidado:</span><input id="nome-convidado" placeholder="Ex.: Ana e João" name="nome" autocomplete="name" maxlength="120" required></label>
 <button class="botao" type="submit">Confirmar presença</button>
 </form>
 <p id="resposta" role="status"></p>

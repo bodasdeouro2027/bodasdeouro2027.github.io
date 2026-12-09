@@ -12,12 +12,12 @@ if (config.formulario) {
     if (botao.disabled) return;
     const nome = form.elements.nome.value.trim();
     if (!nome) {
-      mensagem.textContent = "Informe seu nome completo.";
+      mensagem.textContent = "Informe o nome de quem foi convidado.";
       form.elements.nome.focus();
       return;
     }
-    envio ??= {nome, quantidade:form.elements.quantidade.valueAsNumber, chave:crypto.randomUUID()};
-    form.elements.nome.readOnly = form.elements.quantidade.readOnly = true;
+    envio ??= {nome, quantidade:1, chave:crypto.randomUUID()};
+    form.elements.nome.readOnly = true;
     botao.disabled = true;
     mensagem.dataset.estado = "enviando";
     mensagem.textContent = "Registrando sua presença…";
@@ -34,8 +34,7 @@ if (config.formulario) {
       form.hidden = true;
       mensagem.dataset.estado = "confirmado";
       const titulo = document.createElement("strong");
-      titulo.textContent = "Presença confirmada para " + envio.quantidade +
-        (envio.quantidade === 1 ? " pessoa." : " pessoas.");
+      titulo.textContent = "Presença confirmada!";
       const despedida = document.createElement("small");
       despedida.textContent = "Nos vemos dia 16/01!";
       mensagem.replaceChildren(titulo, despedida);
