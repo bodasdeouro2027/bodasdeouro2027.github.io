@@ -1,7 +1,6 @@
 (() => {
   const intro = document.getElementById('envelope-abertura');
   const main = document.getElementById('convite-principal');
-  const skip = document.getElementById('pular-envelope');
   const open = document.getElementById('abrir-envelope');
   const hint = document.getElementById('abrir-envelope-texto');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,11 +20,10 @@
     open.disabled = hint.disabled = true;
     timer = setTimeout(concluir, reduced ? 0 : 2700);
   }
-  if (intro && main && open && hint && skip) {
+  if (intro && main && open && hint) {
     intro.hidden = false; main.inert = true;
     document.body.classList.add('envelope-ativo');
     open.addEventListener('click', abrir); hint.addEventListener('click', abrir);
-    skip.addEventListener('click', concluir);
     intro.addEventListener('keydown', e => {if(e.key === 'Escape') concluir();});
   }
   // Preenche a largura da data sem permitir quebra ou recorte, inclusive após carregar a fonte.

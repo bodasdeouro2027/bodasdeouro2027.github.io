@@ -2,27 +2,29 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edna &amp; Rauflin · Bodas de Ouro</title>
-<meta name="description" content="Celebre as bodas de ouro de Edna e Rauflin em 16 de janeiro de 2027.">
+<title>Convite Edna &amp; Rauflin</title>
+<meta name="description" content="Você é nosso convidado especial!">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Edna &amp; Rauflin | Bodas de Ouro">
-<meta property="og:description" content="50 anos de amor. Você é nosso convidado especial!">
+<meta property="og:title" content="Convite Edna &amp; Rauflin">
+<meta property="og:description" content="Você é nosso convidado especial!">
 <meta property="og:url" content="https://bodasdeouro2027.github.io/">
 <meta property="og:image" content="https://bodasdeouro2027.github.io/capa_whatsapp_bodas.jpg">
 <meta property="og:image:secure_url" content="https://bodasdeouro2027.github.io/capa_whatsapp_bodas.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Convite de bodas de ouro de Edna e Rauflin">
+<meta property="og:image:alt" content="Convite especial de Edna e Rauflin">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Convite Edna &amp; Rauflin">
+<meta name="twitter:description" content="Você é nosso convidado especial!">
 <link rel="stylesheet" href="./estilo.css?v=8ef8e40180">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500&display=swap">
-<link rel="stylesheet" href="./capa.css?v=20261208-12">
+<link rel="stylesheet" href="./capa.css?v=20261208-13">
 <script defer src="./config.js?v=09bde83e20"></script><script defer src="./convite.js?v=20261208-10"></script>
-<script defer src="./abertura.js?v=20261208-12"></script>
+<script defer src="./abertura.js?v=20261208-13"></script>
 </head><body>
 <section id="envelope-abertura" class="envelope-intro" hidden aria-label="Abertura do convite">
   <p class="envelope-copy">UM CONVITE ESPECIAL</p>
@@ -38,7 +40,6 @@
     <button class="envelope-touch" id="abrir-envelope" type="button" aria-label="Toque para abrir o convite"></button>
   </div>
   <button class="envelope-hint" type="button" id="abrir-envelope-texto">Toque para abrir</button>
-  <button class="envelope-skip" type="button" id="pular-envelope">Pular abertura</button>
 </section>
 <main id="convite-principal">
 <div class="abertura-bodas">
@@ -83,8 +84,8 @@
 <section id="presenca" class="bloco"><h2>Confirme sua presença</h2>
 <p id="aguarde">As confirmações abrem em breve.</p>
 <form id="formulario" hidden>
-<label><span class="sr-only-bodas">Seu nome completo</span><input name="nome" autocomplete="name" placeholder="Seu nome completo" maxlength="120" required></label>
-<label><span class="sr-only-bodas">Quantidade de pessoas, incluindo você</span><input name="quantidade" type="number" inputmode="numeric" min="1" step="1" placeholder="Quantidade de pessoas (incluindo você)" required></label>
+<label><span class="campo-rotulo">Seu nome completo:</span><input name="nome" autocomplete="name" maxlength="120" required></label>
+<label><span class="campo-rotulo">Quantidade de pessoas (incluindo você):</span><input name="quantidade" type="number" inputmode="numeric" min="1" step="1" required></label>
 <button class="botao" type="submit">Confirmar presença</button>
 </form>
 <p id="resposta" role="status"></p>
